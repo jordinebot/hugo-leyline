@@ -7,7 +7,7 @@ Purpose: machine-oriented reference for shortcodes implemented by the Leyline th
 - Use Hugo shortcode syntax with `{{</* name ... */>}}` in Markdown. The delimiters shown here are escaped examples; omit `/*` and `*/` in actual content.
 - Positional arguments are quoted strings. Named arguments use `key="value"`. Most parameters are strings and are converted by the template where needed.
 - The shortcodes listed below are definitions in the two source repositories, not every shortcode available from Hugo or other site modules.
-- Leyline contributes `gallery`; `hugo-mtg-shortcodes` contributes 16 names: `card`, `cardname`, `coins`, `combo`, `deck`, `draft`, `draft-token`, `gems`, `mana`, `mastery`, `match`, `sealed-token`, `season`, `set`, `set-name`, `tier`.
+- Leyline contributes `gallery`; `hugo-mtg-shortcodes` contributes 17 names: `card`, `cardname`, `coins`, `combo`, `deck`, `draft`, `draft-token`, `gems`, `guild`, `mana`, `mastery`, `match`, `sealed-token`, `season`, `set`, `set-name`, `tier`.
 
 ## Leyline
 
@@ -47,6 +47,14 @@ Purpose: inline Scryfall-linked card name with hover image preview; double-faced
 Signature: `{{</* cardname "Card Name|set" "Visible label" */>}}` or `{{</* cardname name="Card Name" set="set" label="Visible label" */>}}`
 
 Parameters: `name` required (positional 0 or named); `set` optional (named, or the second component of `name|set`); `label` optional (positional 1 or named), replaces visible text only. Missing name is a build error; lookup failure warns and emits a placeholder. Without label, displays the Scryfall card name.
+
+### `guild`
+
+Purpose: inline colour-group name with a hover tooltip containing the corresponding Mana font symbols.
+
+Signature: `{{</* guild "Bant" */>}}` or `{{</* guild name="Temur" */>}}`
+
+Parameter: `name` required (positional 0 or named), case-insensitive. Supports the ten Ravnica guilds (Azorius, Boros, Dimir, Golgari, Gruul, Izzet, Orzhov, Rakdos, Selesnya, Simic) and the ten three-colour groups (Abzan, Bant, Esper, Grixis, Jeskai, Jund, Mardu, Naya, Sultai, Temur). Missing or unknown names are build errors. Depends on Mana font CSS being loaded.
 
 ### `coins`, `gems`, `draft-token`, `sealed-token`
 

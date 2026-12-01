@@ -213,7 +213,7 @@ A handful of strings are consumed by client-side JavaScript (search "no matches"
 
 ## Optional: MTG shortcodes
 
-If your site uses Magic: The Gathering shortcodes (`mana`, `card`, `cardname`, `combo`, `match`), pair Leyline with the [hugo-mtg-shortcodes](https://github.com/jordinebot/hugo-mtg-shortcodes) module:
+If your site uses Magic: The Gathering shortcodes (`mana`, `guild`, `card`, `cardname`, `combo`, `match`), pair Leyline with the [hugo-mtg-shortcodes](https://github.com/jordinebot/hugo-mtg-shortcodes) module:
 
 ```toml
 [module]
