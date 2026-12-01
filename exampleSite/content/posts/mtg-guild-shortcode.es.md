@@ -1,6 +1,6 @@
 ---
 title: "Shortcode de gremios y grupos de colores de MTG"
-date: 2026-12-01T10:00:00+01:00
+date: 2026-12-01T08:00:00+01:00
 draft: false
 description: "Muestra los nombres de los gremios y grupos de colores de Magic con sus símbolos de maná al pasar el cursor."
 tags: ["mtg", "demo", "shortcodes"]

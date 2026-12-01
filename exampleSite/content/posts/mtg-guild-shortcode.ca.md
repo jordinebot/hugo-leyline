@@ -1,6 +1,6 @@
 ---
 title: "Shortcode de gremis i colors de MTG"
-date: 2026-12-01T10:00:00+01:00
+date: 2026-12-01T08:00:00+01:00
 draft: false
 description: "Mostra els noms dels gremis i grups de colors de Magic amb els seus símbols de manà en passar-hi el cursor."
 tags: ["mtg", "demo", "shortcodes"]

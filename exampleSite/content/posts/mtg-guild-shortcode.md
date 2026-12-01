@@ -1,6 +1,6 @@
 ---
 title: "MTG guild and colour group shortcode"
-date: 2026-12-01T10:00:00+01:00
+date: 2026-12-01T08:00:00+01:00
 draft: false
 description: "Show Magic guild and colour group names with their mana symbols on hover."
 tags: ["mtg", "demo", "shortcodes"]
