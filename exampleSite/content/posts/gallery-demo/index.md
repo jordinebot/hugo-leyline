@@ -4,6 +4,8 @@ date: 2026-05-29T10:00:00+02:00
 draft: false
 description: "How to add photo galleries to any post — from page bundles or external URLs, with a masonry layout and a built-in lightbox."
 tags: ["demo", "gallery"]
+image: "https://picsum.photos/seed/leyline-gallery/1600/900"
+imageAlt: "A colorful grid of landscape photographs"
 ---
 
 Leyline ships a `gallery` shortcode that renders photos in a masonry column layout. Clicking any thumbnail opens a fullscreen lightbox with keyboard navigation.
