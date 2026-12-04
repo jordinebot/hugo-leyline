@@ -8,7 +8,8 @@
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.45;
-  overflow: hidden;
+  // Let positioned content such as card hover previews escape the table.
+  overflow: visible;
 }
 
 .post-content caption {
