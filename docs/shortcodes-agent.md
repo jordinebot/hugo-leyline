@@ -141,7 +141,7 @@ Parameters:
 | `title` | no | i18n `mtg_mastery_title`, else `Set Mastery` | Title label. |
 | `image` | no | none | Image resource filename from the page bundle. Renders a set cover above the progress details. |
 | `drafts` | no | not shown unless any event count is provided | Number of Draft events played. |
-| `quick-drafts` | no | not shown unless any event count is provided | Number of Quick Draft events played. |
+| `quick-drafts` | no | `0`; hidden at zero | Number of Quick Draft events played. |
 | `sealed` | no | not shown unless any event count is provided | Number of Sealed events played. |
 
 Progress is `level / max * 100`; when max <= 0, width is zero. No clamping is performed.
