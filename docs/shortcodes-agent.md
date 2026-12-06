@@ -127,7 +127,7 @@ Parameters: one positional cost string. Use standard symbols inside braces, e.g.
 
 Purpose: set mastery progress bar with optional pass/ongoing indicators.
 
-Signature: `{{</* mastery set="FIN" level="42" max="60" pass="true" ongoing="true" title="Mastery" */>}}`
+Signature: `{{</* mastery set="FIN" level="42" max="60" pass="true" ongoing="true" title="Mastery" image="cover.webp" */>}}`
 
 Parameters:
 
@@ -139,6 +139,7 @@ Parameters:
 | `pass` | no | `false` | Exact string `true` means Mastery Pass; otherwise Free Track. |
 | `ongoing` | no | `false` | Exact string `true` adds ongoing indicator. |
 | `title` | no | i18n `mtg_mastery_title`, else `Set Mastery` | Title label. |
+| `image` | no | none | Image resource filename from the page bundle. Renders a set cover above the progress details. |
 
 Progress is `level / max * 100`; when max <= 0, width is zero. No clamping is performed.
 

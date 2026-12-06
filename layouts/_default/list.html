@@ -5,7 +5,7 @@
       <header class="archive-heading">
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p>{{ . }}</p>{{ end }}
-        {{ with .Content }}<div class="archive-heading__content">{{ . }}</div>{{ end }}
+        {{ with .Content }}<div class="archive-heading__content{{ if $.Param "wideContent" }} archive-heading__content--wide{{ end }}">{{ . }}</div>{{ end }}
       </header>
 
       {{ $pages := .Pages }}
@@ -27,7 +27,7 @@
           {{ range ($pages.GroupByParam $groupParam) }}<section class="editorial-section"><h2 class="editorial-section__title">{{ index $groupLabels .Key | default (.Key | humanize) }}</h2><div class="editorial-grid">{{ range .Pages }}{{ partial "post-card.html" . }}{{ end }}</div></section>{{ end }}
         {{ end }}
       {{ else }}
-        {{ if gt (len $pages) 0 }}<div class="editorial-grid">{{ range $pages }}{{ partial "post-card.html" . }}{{ end }}</div>{{ else }}<p>{{ i18n "no_posts" }}</p>{{ end }}
+        {{ if gt (len $pages) 0 }}<div class="editorial-grid">{{ range $pages }}{{ partial "post-card.html" . }}{{ end }}</div>{{ else if not ($.Param "hideEmptyListMessage") }}<p>{{ i18n "no_posts" }}</p>{{ end }}
       {{ end }}
 
       {{ if gt $paginator.TotalPages 1 }}

@@ -7,7 +7,8 @@
     {{ $categories := $page.Params.categories | default (slice $page.Params.category) }}
     {{ with index $categories 0 }}<span class="editorial-card__category">{{ . }}</span>{{ end }}
     <h2 class="editorial-card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
-    {{ with $page.Summary }}<p class="editorial-card__summary">{{ . | plainify | truncate 180 }}</p>{{ end }}
+    {{ $summary := $page.Params.description | default $page.Summary }}
+    {{ with $summary }}<p class="editorial-card__summary">{{ . | plainify | truncate 180 }}</p>{{ end }}
     {{ if $page.Params.author }}
       <div class="editorial-card__author">
         {{ partial "author-avatar.html" $page }}
