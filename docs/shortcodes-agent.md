@@ -68,9 +68,9 @@ Parameters: one positional integer quantity (missing/invalid values convert to i
 
 Purpose: display 1–5 card images in a fanned group with Scryfall links.
 
-Signature: `{{</* combo "Card A" "Card B|SET" "Card C" */>}}`
+Signature: `{{</* combo "Card A" "Card B|SET|42" "Card C" */>}}`
 
-Parameters: positional card names 0 through 4; each can use `Card Name|set-code` to pin a printing. At least one non-empty card name is required (build error otherwise). Each card resolves through local Scryfall data; a failed lookup warns and inserts a placeholder. More than five positional inputs are ignored.
+Parameters: positional card names 0 through 4; each can use `Card Name|set-code|collector-number` to pin a specific printing, or `Card Name|set-code` to pin only the set. At least one non-empty card name is required (build error otherwise). Each card resolves through local Scryfall data; a failed lookup warns and inserts a placeholder. More than five positional inputs are ignored.
 
 ### `deck`
 
