@@ -1,0 +1,36 @@
+{{ define "main" }}
+  <div class="archive-layout container-wide">
+    {{ partial "archive-sidebar.html" . }}
+    <div class="archive-main">
+      <header class="archive-heading">
+        <h1>{{ .Title }}</h1>
+      </header>
+
+      {{ $posts := where site.RegularPages "Section" "posts" }}
+      {{ range $posts.GroupByPublishDate "January 2006" "desc" }}
+        <section class="editorial-section">
+          {{ $month := .Key }}
+          {{/* Hugo formats Catalan months with a preposition in full dates. */}}
+          {{ if eq site.Language.Lang "ca" }}
+            {{ $month = replaceRE "^(de |d[’'])" "" $month }}
+          {{ end }}
+          <h2 class="editorial-section__title">{{ $month | strings.FirstUpper }}</h2>
+          {{ range .Pages }}
+            <article class="archive-entry">
+              <div class="archive-entry__meta">
+                <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate | time.Format ":date_long" }}</time>
+                {{- with .Params.author }}, {{ i18n "by_author" | lower }} {{ . }}{{ end }}
+              </div>
+              <h3 class="editorial-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              {{ with .Description | default .Summary }}
+                <p class="editorial-card__summary">{{ . | plainify }}</p>
+              {{ end }}
+            </article>
+          {{ end }}
+        </section>
+      {{ else }}
+        <p>{{ i18n "no_posts" }}</p>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}
