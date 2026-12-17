@@ -47,6 +47,9 @@ jobs:
           repository: jordinebot/hugo-mtg-shortcodes
           path: hugo-mtg-shortcodes
 
+      - name: Refresh Keyrune to latest stable release
+        run: bash hugo-mtg-shortcodes/scripts/update-keyrune.sh --latest
+
       - name: Restore Scryfall bulk snapshot
         id: scryfall-cache
         uses: actions/cache/restore@v5
