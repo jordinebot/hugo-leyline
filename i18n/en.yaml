@@ -69,3 +69,9 @@ gallery_next: "Next image"
 not_found_title: "Page not found"
 not_found_body: "The page you're looking for doesn't exist or has been moved."
 back_home: "Back home"
+
+# Tag index
+featured_topics: Featured topics
+browse_topics: Browse by topic
+other_topics: Other topics
+latest_tag_post: Latest

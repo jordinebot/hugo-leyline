@@ -1,0 +1,115 @@
+{{- $config := hugo.Data.tag_index -}}
+{{- $terms := newScratch -}}
+{{- $used := slice -}}
+{{- range .Pages }}
+  {{- $terms.Set (lower .Name) . -}}
+{{- end }}
+
+{{- $cards := slice -}}
+{{- range $config.featured }}
+  {{- $entry := . -}}
+  {{- with $terms.Get .tag }}
+    {{- $cards = $cards | append (dict "term" . "cover" $entry.cover) -}}
+  {{- end }}
+{{- end }}
+{{ with $cards }}
+<section class="tag-section">
+  <h2>{{ i18n "featured_topics" }}</h2>
+  <ul class="tag-cards">
+    {{ range . }}
+      {{ $latest := index .term.Pages.ByDate.Reverse 0 }}
+      <li>
+        <a class="tag-card" href="{{ .term.RelPermalink }}">
+          {{ with .cover }}
+            {{ with site.GetPage . }}
+              {{ with .Resources.GetMatch "cover.{webp,jpg,jpeg,png}" }}
+                {{ $img := .Fill "560x280 webp q78" }}
+                <img src="{{ $img.RelPermalink }}" width="560" height="280" alt="">
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          <strong>{{ strings.FirstUpper .term.Name }}</strong>
+          <span>{{ i18n "archive_post_count" (len .term.Pages) }}</span>
+          <small>{{ i18n "latest_tag_post" }} · <time datetime="{{ $latest.Date.Format "2006-01-02" }}">{{ time.Format ":date_medium" $latest.Date }}</time></small>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ with $config.collection }}
+  {{ $items := .items | default slice }}
+  {{ $entries := slice }}
+  {{ range $items }}
+    {{ $name := .name }}
+    {{ with $terms.Get .tag }}
+      {{ $used = $used | append (lower .Name) }}
+      {{ $entries = $entries | append (dict "term" . "name" $name) }}
+    {{ end }}
+  {{ end }}
+  {{ if $entries }}
+    <section class="tag-section">
+      <h2>{{ i18n .title }}</h2>
+      <ul class="tag-collection">
+        {{ range $entries }}
+          <li>
+            <a class="tag-row" href="{{ .term.RelPermalink }}">
+              {{ if templates.Exists "partials/tag-icon.html" }}
+                <span class="tag-icon">{{ partial "tag-icon.html" .term }}</span>
+              {{ end }}
+              <span>{{ .name }} <small>{{ upper .term.Name }}</small></span>
+              <span class="tag-total">{{ len .term.Pages }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+{{ end }}
+
+{{/* Keep the featured shortcuts in the directory too. */}}
+{{ $groups := slice }}
+{{ range $config.groups }}
+  {{ $pages := slice }}
+  {{ range .tags }}
+    {{ with $terms.Get . }}
+      {{ $pages = $pages | append . }}
+      {{ $used = $used | append (lower .Name) }}
+    {{ end }}
+  {{ end }}
+  {{ if $pages }}
+    {{ $groups = $groups | append (dict "title" .title "pages" $pages) }}
+  {{ end }}
+{{ end }}
+{{ $other := slice }}
+{{ range .Pages.ByTitle }}
+  {{ if not (in $used (lower .Name)) }}
+    {{ $other = $other | append . }}
+  {{ end }}
+{{ end }}
+{{ if $other }}
+  {{ $groups = $groups | append (dict "title" "other_topics" "pages" $other) }}
+{{ end }}
+{{ with $groups }}
+<section class="tag-section">
+  <h2>{{ i18n "browse_topics" }}</h2>
+  <div class="tag-groups">
+    {{ range . }}
+      <div>
+        <h3>{{ i18n .title }}</h3>
+        <ul>
+          {{ range .pages }}
+            <li>
+              <a class="tag-row" href="{{ .RelPermalink }}">
+                {{ index ($config.labels | default dict) (lower .Name) | default (strings.FirstUpper .Name) }}
+                <span class="tag-total">{{ len .Pages }}</span>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

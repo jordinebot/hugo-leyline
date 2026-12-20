@@ -68,3 +68,9 @@ gallery_next: "Imatge següent"
 not_found_title: "Pàgina no trobada"
 not_found_body: "La pàgina que busques no existeix o s'ha mogut."
 back_home: "Tornar a l'inici"
+
+# Tag index
+featured_topics: Temes destacats
+browse_topics: Explora per tema
+other_topics: Altres temes
+latest_tag_post: Última entrada

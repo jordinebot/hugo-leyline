@@ -68,3 +68,9 @@ gallery_next: "Imagen siguiente"
 not_found_title: "Página no encontrada"
 not_found_body: "La página que buscas no existe o ha sido movida."
 back_home: "Volver al inicio"
+
+# Tag index
+featured_topics: Temas destacados
+browse_topics: Explora por tema
+other_topics: Otros temas
+latest_tag_post: Última entrada

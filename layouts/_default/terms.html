@@ -3,7 +3,7 @@
     {{ partial "archive-sidebar.html" . }}
     <div class="archive-main">
     <header class="list-header">
-      <h1 class="list-header__title">{{ .Title }}</h1>
+      <h1 class="list-header__title">{{ if eq .Section "tags" }}{{ i18n "tags" }}{{ else }}{{ .Title }}{{ end }}</h1>
       {{ with .Description }}
         <p class="list-header__lead">{{ . }}</p>
       {{ end }}
@@ -12,7 +12,9 @@
       {{ end }}
     </header>
 
-    {{ if gt (len .Pages) 0 }}
+    {{ if and (eq .Section "tags") hugo.Data.tag_index .Pages }}
+      {{ partial "tag-index.html" . }}
+    {{ else if gt (len .Pages) 0 }}
       {{/* Build a list of {page, count} dicts. Pre-sort by title so that
            the final sort by count is stable for ties (busiest first,
            alphabetical within each tier). */}}
