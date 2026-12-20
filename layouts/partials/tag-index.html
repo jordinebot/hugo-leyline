@@ -5,11 +5,30 @@
   {{- $terms.Set (lower .Name) . -}}
 {{- end }}
 
+{{/* Reserve manual picks before any automatic selection, even for later cards. */}}
+{{- $reserved := newScratch -}}
+{{- $covers := newScratch -}}
+{{- range $config.featured }}
+  {{- $tag := .tag -}}
+  {{- if and ($terms.Get $tag) .cover }}
+    {{- with site.GetPage .cover }}
+      {{- with partial "tag-cover.html" (dict "pages" (slice .) "reserved" $reserved) }}
+        {{- $covers.Set $tag . -}}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
 {{- $cards := slice -}}
 {{- range $config.featured }}
-  {{- $entry := . -}}
-  {{- with $terms.Get .tag }}
-    {{- $cards = $cards | append (dict "term" . "cover" $entry.cover) -}}
+  {{- $tag := .tag -}}
+  {{- with $terms.Get $tag }}
+    {{- $posts := .Pages.ByDate.Reverse -}}
+    {{- $cover := $covers.Get $tag -}}
+    {{- if not $cover }}
+      {{- $cover = partial "tag-cover.html" (dict "pages" $posts "reserved" $reserved) -}}
+    {{- end }}
+    {{- $cards = $cards | append (dict "term" . "cover" $cover "latest" (index $posts 0)) -}}
   {{- end }}
 {{- end }}
 {{ with $cards }}
@@ -17,16 +36,12 @@
   <h2>{{ i18n "featured_topics" }}</h2>
   <ul class="tag-cards">
     {{ range . }}
-      {{ $latest := index .term.Pages.ByDate.Reverse 0 }}
+      {{ $latest := .latest }}
       <li>
         <a class="tag-card" href="{{ .term.RelPermalink }}">
           {{ with .cover }}
-            {{ with site.GetPage . }}
-              {{ with .Resources.GetMatch "cover.{webp,jpg,jpeg,png}" }}
-                {{ $img := .Fill "560x280 webp q78" }}
-                <img src="{{ $img.RelPermalink }}" width="560" height="280" alt="">
-              {{ end }}
-            {{ end }}
+            {{ $img := .Fill "560x280 webp q78" }}
+            <img src="{{ $img.RelPermalink }}" width="560" height="280" alt="">
           {{ end }}
           <strong>{{ strings.FirstUpper .term.Name }}</strong>
           <span>{{ i18n "archive_post_count" (len .term.Pages) }}</span>

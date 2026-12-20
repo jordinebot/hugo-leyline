@@ -1,0 +1,14 @@
+{{/* Compare file contents so copies in different page bundles also count as repeats. */}}
+{{- $reserved := .reserved -}}
+{{- $cover := false -}}
+{{- range .pages -}}
+  {{- with .Resources.GetMatch "cover.{webp,jpg,jpeg,png}" -}}
+    {{- $key := (resources.Fingerprint .).Data.Integrity -}}
+    {{- if not ($reserved.Get $key) -}}
+      {{- $reserved.Set $key true -}}
+      {{- $cover = . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $cover }}{{ break }}{{ end -}}
+{{- end -}}
+{{- return $cover -}}

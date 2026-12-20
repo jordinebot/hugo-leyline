@@ -133,6 +133,25 @@ Each footer menu entry can opt into an icon by setting `params.icon`. Without an
 
 Built-in icon names: `github`, `mastodon`, `bluesky`, `x`, `twitter`, `linkedin`, `rss`, `mail`. To add more, drop an SVG at `layouts/partials/icons/<name>.html` in your site — Leyline picks it up automatically and silently falls back to a text link if the name doesn't resolve.
 
+### Featured tag covers
+
+To enable the grouped tags index, create `data/tag_index.yaml`. Use lowercase
+tag names and optionally pin a cover using a Hugo page path:
+
+```yaml
+featured:
+  - tag: travel
+  - tag: photography
+    cover: /posts/city-lights
+```
+
+For each language, Leyline reserves manual covers in list order, then
+fills the remaining cards in list order from each tag’s newest posts.
+The page bundle must contain `cover.{webp,jpg,jpeg,png}`. Omit `cover`
+to select automatically. Invalid or duplicate overrides also use automatic
+selection. Identical files are skipped even across bundles. A card with no
+available image retains its title, count and latest post date.
+
 ## Front matter
 
 ```toml
