@@ -47,6 +47,9 @@ ai_translated: "This post has been translated with AI assistance."
 
 # Empty states
 no_posts: "No posts yet."
+archive_post_count:
+  one: "{{ .Count }} post"
+  other: "{{ .Count }} posts"
 no_tags: "No tags yet."
 
 # Post pager

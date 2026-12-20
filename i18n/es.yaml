@@ -46,6 +46,9 @@ ai_translated: "Esta entrada se tradujo con la ayuda de IA."
 
 # Empty states
 no_posts: "Todavía no hay entradas."
+archive_post_count:
+  one: "{{ .Count }} entrada"
+  other: "{{ .Count }} entradas"
 no_tags: "Todavía no hay etiquetas."
 
 # Post pager

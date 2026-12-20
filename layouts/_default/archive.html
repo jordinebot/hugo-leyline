@@ -14,7 +14,10 @@
           {{ if eq site.Language.Lang "ca" }}
             {{ $month = replaceRE "^(de |d[’'])" "" $month }}
           {{ end }}
-          <h2 class="editorial-section__title">{{ $month | strings.FirstUpper }}</h2>
+          <h2 class="editorial-section__title">
+            {{ $month | strings.FirstUpper }}
+            <span class="archive-month__count">{{ i18n "archive_post_count" (len .Pages) }}</span>
+          </h2>
           {{ range .Pages }}
             <article class="archive-entry">
               <div class="archive-entry__meta">
