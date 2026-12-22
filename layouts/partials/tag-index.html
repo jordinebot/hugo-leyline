@@ -40,8 +40,8 @@
       <li>
         <a class="tag-card" href="{{ .term.RelPermalink }}">
           {{ with .cover }}
-            {{ $img := .Fill "560x280 webp q78" }}
-            <img src="{{ $img.RelPermalink }}" width="560" height="280" alt="">
+            {{ $img := .Fill "560x315 webp q78" }}
+            <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
           {{ end }}
           <strong>{{ strings.FirstUpper .term.Name }}</strong>
           <span>{{ i18n "archive_post_count" (len .term.Pages) }}</span>
