@@ -40,8 +40,12 @@ all_tags: "Todas las etiquetas"
 post_disclaimers: "Avisos de la entrada"
 cover_art_credit:
   other: "Arte de portada original de {{ . }}."
-cover_ai_modified: "El arte de portada se modificó con la ayuda de IA."
-cover_ai_generated: "El arte de portada se generó con IA."
+cover_ai_modified_credit:
+  other: "La imagen de portada se modificó con IA a partir de la obra original de {{ . }}."
+cover_ai_generated_credit:
+  other: "La imagen de portada se generó con IA y se inspira en la obra original de {{ . }}."
+cover_ai_modified: "La imagen de portada se modificó con IA a partir de una obra de autor desconocido."
+cover_ai_generated: "La imagen de portada se generó con IA."
 ai_translated: "Esta entrada se tradujo con la ayuda de IA."
 
 # Empty states

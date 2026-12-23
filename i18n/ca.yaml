@@ -40,8 +40,12 @@ all_tags: "Totes les etiquetes"
 post_disclaimers: "Avisos de l'entrada"
 cover_art_credit:
   other: "Art de portada original de {{ . }}."
-cover_ai_modified: "L'art de portada s'ha modificat amb l'ajuda d'IA."
-cover_ai_generated: "L'art de portada s'ha generat amb IA."
+cover_ai_modified_credit:
+  other: "La imatge de portada s'ha modificat amb IA a partir de l'obra original de {{ . }}."
+cover_ai_generated_credit:
+  other: "La imatge de portada s'ha generat amb IA i s'inspira en l'obra original de {{ . }}."
+cover_ai_modified: "La imatge de portada s'ha modificat amb IA a partir d'una obra d'autor desconegut."
+cover_ai_generated: "La imatge de portada s'ha generat amb IA."
 ai_translated: "Aquesta entrada s'ha traduït amb l'ajuda d'IA."
 
 # Empty states
