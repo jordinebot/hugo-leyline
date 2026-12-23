@@ -183,7 +183,7 @@ When a post has an `author` but no `authorImage`, Leyline looks for a WebP avata
 
 To make category labels link to category archives, declare the `category = "categories"` taxonomy in your site's `[taxonomies]` config.
 
-When `credit`, `coverAiGenerated`, `coverAiModified`, or `aiTranslated` are set, Leyline renders a small disclaimer block at the bottom of the post, below any tag chips. `credit` should be an array of artist names; multiple names are displayed as a comma-separated cover-art attribution. Add `creditLink` as a parallel array to link each artist name to the URL at the same position; missing links leave that artist name as plain text.
+When `credit`, `coverAiGenerated`, `coverAiModified`, or `aiTranslated` are set, Leyline renders a small disclaimer block at the bottom of the post, below any tag chips. `credit` should be an array of artist names; multiple names are separated by commas, with a localized “and” before the last name. Add `creditLink` as a parallel array to link each artist name to the URL at the same position; missing links leave that artist name as plain text.
 
 Leyline shows one cover attribution. By default, it credits the artists for the original cover art. With `coverAiModified`, it credits the original artwork used for the AI edit, or identifies the artist as unknown if no names are given. With `coverAiGenerated`, it describes the credited artwork as inspiration, or simply states that AI generated the cover if no names are given. Generation takes precedence if both flags are true. Without credits or either flag, Leyline omits the cover attribution.
 

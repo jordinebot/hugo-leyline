@@ -39,6 +39,7 @@ all_tags: "All tags"
 
 # Post disclaimers
 post_disclaimers: "Post disclaimers"
+credit_conjunction: "and"
 cover_art_credit:
   other: "Original cover art by {{ . }}."
 cover_ai_modified_credit:

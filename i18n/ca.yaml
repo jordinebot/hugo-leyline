@@ -38,6 +38,7 @@ all_tags: "Totes les etiquetes"
 
 # Post disclaimers
 post_disclaimers: "Avisos de l'entrada"
+credit_conjunction: "i"
 cover_art_credit:
   other: "Art de portada original de {{ . }}."
 cover_ai_modified_credit:

@@ -38,6 +38,7 @@ all_tags: "Todas las etiquetas"
 
 # Post disclaimers
 post_disclaimers: "Avisos de la entrada"
+credit_conjunction: "y"
 cover_art_credit:
   other: "Arte de portada original de {{ . }}."
 cover_ai_modified_credit:

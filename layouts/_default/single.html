@@ -65,7 +65,7 @@
                   {{ else if .Params.coverAiModified }}
                     {{ $coverKey = "cover_ai_modified_credit" }}
                   {{ end }}
-                  {{ $disclaimers = $disclaimers | append (i18n $coverKey (delimit $credits ", ") | safeHTML) }}
+                  {{ $disclaimers = $disclaimers | append (i18n $coverKey (delimit $credits ", " (printf " %s " (i18n "credit_conjunction"))) | safeHTML) }}
                 {{ else if .Params.coverAiGenerated }}
                   {{ $disclaimers = $disclaimers | append (i18n "cover_ai_generated") }}
                 {{ else if .Params.coverAiModified }}
