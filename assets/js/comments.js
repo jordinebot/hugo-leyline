@@ -9,7 +9,14 @@ if (thread) {
     const endpoint = thread.dataset.commentsEndpoint;
     const script = document.createElement("script");
     script.setAttribute("data-isso", endpoint + "/");
-    script.setAttribute("data-isso-lang", thread.dataset.commentsLanguage);
+    const { commentsLanguage } = thread.dataset;
+    script.setAttribute("data-isso-lang", commentsLanguage);
+    for (const field of ["author", "email", "website"]) {
+      const placeholder = thread.getAttribute(`data-comments-${field}-placeholder`);
+      if (placeholder) {
+        script.setAttribute(`data-isso-postbox-${field}-placeholder-text-${commentsLanguage}`, placeholder);
+      }
+    }
     script.setAttribute("data-isso-reply-notifications-default-enabled", "false");
     script.src = endpoint + "/js/embed.min.js";
     script.async = true;

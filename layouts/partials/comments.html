@@ -14,6 +14,9 @@
     <section class="post-comments" data-pagefind-ignore aria-label="{{ i18n "comments_title" }}">
       <div id="isso-thread" data-isso-id="{{ $id }}" data-title="{{ $thread.Title }}"
         data-comments-endpoint="{{ $endpoint }}" data-comments-language="{{ $page.Language.Lang }}"
+        {{ with .authorPlaceholder }}data-comments-author-placeholder="{{ . }}"{{ end }}
+        {{ with .emailPlaceholder }}data-comments-email-placeholder="{{ . }}"{{ end }}
+        {{ with .websitePlaceholder }}data-comments-website-placeholder="{{ . }}"{{ end }}
         data-comments-error="{{ i18n "comments_unavailable" }}">
         <p class="post-comments__status" role="status">{{ i18n "comments_loading" }}</p>
       </div>
