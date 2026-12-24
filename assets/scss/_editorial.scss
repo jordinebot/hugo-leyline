@@ -243,7 +243,7 @@ main { padding-block: clamp(34px, 5vw, 68px); }
 .post-header__author small { margin-top: 2px; font-size: .75rem; }
 .post-hero { margin: 0 0 clamp(48px, 6vw, 80px); }
 .post-hero img { aspect-ratio: 16 / 9; border-radius: 0; }
-.post-reading-layout {
+.post-reading-layout, .post-comments {
   display: grid;
   grid-template-columns: minmax(0, var(--post-sidebar-width)) minmax(0, 760px);
   gap: var(--post-column-gap);
@@ -328,7 +328,7 @@ main { padding-block: clamp(34px, 5vw, 68px); }
 }
 @media (max-width: 1200px) {
   .post-header__back { position: static; display: block; margin-bottom: 18px; }
-  .post-reading-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .post-reading-layout, .post-comments { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .post-content { grid-column: 1; grid-row: 1; max-width: none; }
   .post-sidebar { grid-column: 1; grid-row: 2; }
   .post-pager { max-width: none; margin: 48px 0 0; }

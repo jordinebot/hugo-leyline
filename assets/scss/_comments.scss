@@ -4,6 +4,15 @@
   border-top: 1px solid var(--border);
   color: var(--ink);
   overflow-wrap: anywhere;
+
+  > * { grid-column: -2; }
+}
+
+.post-comments__note {
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+  font-size: .8125rem;
+  line-height: 1.5;
 }
 
 .post-comments__status {
@@ -21,7 +30,7 @@
   --isso-hover-color: var(--ink);
   --isso-link-hover-color: var(--ink);
   --isso-link-text-shadow-color: transparent;
-  --isso-input-background-color: var(--surface);
+  --isso-input-background-color: var(--bg);
   --isso-input-outline-color: var(--accent);
   --isso-button-background-color: var(--surface-2);
   --isso-button-border: 1px solid var(--border-strong);
@@ -45,17 +54,154 @@
     font: inherit;
   }
 
-  .isso-post-action > input {
-    border-radius: var(--radius);
+  .isso-thread-heading {
+    margin-bottom: var(--space-4);
+    font-size: 1.35rem;
+    letter-spacing: -.025em;
+  }
+
+  .isso-postbox {
+    container-type: inline-size;
+    margin-bottom: var(--space-5);
+  }
+
+  .isso-textarea, .isso-preview, .isso-input-wrapper input {
+    width: 100%;
     padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    line-height: 1.5;
+  }
+
+  .isso-postbox:not(.isso-preview-mode) .isso-textarea { display: block; }
+
+  .isso-textarea {
+    margin: 0;
+    min-height: 7rem;
+    height: 8rem;
+    resize: vertical;
+  }
+
+  .isso-auth-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .isso-input-wrapper {
+    flex: 1 1 calc((100% - 2 * var(--space-3)) / 3);
+    min-width: 0;
+    margin: 0;
+  }
+
+  @container (max-width: 40rem) {
+    .isso-input-wrapper { flex-basis: 100%; }
+  }
+
+  .isso-input-wrapper label {
+    height: auto;
+    margin-bottom: var(--space-1);
+    color: var(--ink-muted);
+    font-size: .875rem;
+    font-weight: 500;
+  }
+
+  // Let Isso hide the inactive preview/edit button without leaving a gap.
+  .isso-post-action { display: contents; }
+
+  .isso-post-action > input {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+    border-radius: var(--radius);
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .isso-post-action > input:hover { background: var(--surface-2); }
+
+  .isso-post-action > input[type=submit] {
+    order: 1;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+
+    &:hover { background: var(--ink-muted); }
   }
 
   .isso-post-action > input:focus-visible {
     outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
-  .isso-textarea, .isso-input-wrapper input {
+  .isso-comment[id] {
+    margin: 0;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .isso-avatar {
+    width: 36px;
+    margin: 0 var(--space-3) 0 0;
+  }
+
+  .isso-avatar svg, .isso-avatar img {
+    width: 100%;
+    height: auto;
     border-radius: var(--radius);
+  }
+
+  .isso-text-wrapper {
+    display: flow-root;
+    padding: 0;
+  }
+
+  .isso-comment-header {
+    font-size: .875rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .isso-permalink { display: inline-block; }
+
+  @media (max-width: 600px) {
+    // Only the byline sits beside the avatar on small screens.
+    .isso-text-wrapper { display: block; }
+
+    .isso-avatar + .isso-text-wrapper .isso-comment-header {
+      min-height: 36px;
+      padding-top: 6px;
+    }
+  }
+
+  .isso-follow-up { padding-left: clamp(12px, 5%, 48px); }
+
+  .isso-comment-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin-block: var(--space-2) var(--space-4);
+    font-size: .85rem;
+  }
+
+  .isso-comment-footer .isso-spacer { display: none; }
+
+  .isso-comment-footer > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius);
+    top: 0;
+
+    &:hover { background: var(--surface-2); }
+    svg { top: 0; }
+
+    @media (max-width: 600px) { min-height: 44px; min-width: 44px; }
   }
 
   .isso-text a {

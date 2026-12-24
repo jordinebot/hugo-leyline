@@ -17,6 +17,9 @@
         data-comments-error="{{ i18n "comments_unavailable" }}">
         <p class="post-comments__status" role="status">{{ i18n "comments_loading" }}</p>
       </div>
+      {{ with site.Params.commentsNote }}
+        <p class="post-comments__note" hidden>{{ . }}</p>
+      {{ end }}
       <noscript><p>{{ i18n "comments_javascript" }}</p></noscript>
       {{- with resources.Get "js/comments.js" -}}
         {{- $js := . | js.Build (dict "minify" true) | fingerprint -}}
