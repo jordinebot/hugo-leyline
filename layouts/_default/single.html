@@ -84,6 +84,8 @@
       </div>
     </div>
 
+    {{ partial "comments.html" . }}
+
     {{ $older := .PrevInSection }}
     {{ $newer := .NextInSection }}
     {{ if and .Section (or $older $newer) }}

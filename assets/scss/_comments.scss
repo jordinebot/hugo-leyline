@@ -1,0 +1,71 @@
+.post-comments {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.post-comments__status {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+#isso-thread {
+  // Scope upstream Isso 0.14 CSS tokens so late-loaded :root defaults cannot
+  // override Leyline's palette or leak into other page components.
+  --isso-primary-text-color: var(--ink);
+  --isso-secondary-text-color: var(--ink-muted);
+  --isso-border: 1px solid var(--border-strong);
+  --isso-box-shadow-color: transparent;
+  --isso-hover-color: var(--ink);
+  --isso-link-hover-color: var(--ink);
+  --isso-link-text-shadow-color: transparent;
+  --isso-input-background-color: var(--surface);
+  --isso-input-outline-color: var(--accent);
+  --isso-button-background-color: var(--surface-2);
+  --isso-button-border: 1px solid var(--border-strong);
+  --isso-button-hover-background-color: var(--surface);
+  --isso-button-active-background-color: var(--surface-2);
+  --isso-preview-border-color: var(--border);
+  --isso-preview-box-shadow-color: transparent;
+  --isso-preview-background: var(--surface);
+  --isso-pre-color: var(--ink);
+  --isso-pre-background-color: var(--surface-2);
+  --isso-pre-border-color: var(--border);
+  --isso-comment-divider-color: var(--border);
+  --isso-page-author-suffix-color: var(--ink);
+  --isso-target-fade-background-color: var(--surface-2);
+
+  min-height: 2rem;
+  color: var(--ink);
+
+  input, textarea, .isso-textarea, .isso-preview {
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .isso-post-action > input {
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .isso-post-action > input:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+
+  .isso-textarea, .isso-input-wrapper input {
+    border-radius: var(--radius);
+  }
+
+  .isso-text a {
+    text-decoration: underline;
+  }
+
+  .isso-text ul, .isso-text ol {
+    padding-inline-start: var(--space-5);
+  }
+
+  .isso-text ul { list-style: disc; }
+  .isso-text ol { list-style: decimal; }
+}

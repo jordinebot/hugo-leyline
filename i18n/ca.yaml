@@ -79,3 +79,9 @@ featured_topics: Temes destacats
 browse_topics: Explora per tema
 other_topics: Altres temes
 latest_tag_post: Última entrada
+
+# Comments
+comments_title: "Comentaris"
+comments_loading: "S’estan carregant els comentaris…"
+comments_unavailable: "Els comentaris no estan disponibles temporalment. Torna a carregar la pàgina per provar-ho de nou."
+comments_javascript: "Activa el JavaScript per veure o enviar comentaris."
