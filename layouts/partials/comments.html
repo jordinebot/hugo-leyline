@@ -1,0 +1,27 @@
+{{- $page := . -}}
+{{- with site.Params.comments -}}
+  {{- $sections := .sections | default (slice "posts") -}}
+  {{- if and .enabled .endpoint (in $sections $page.Section) (ne $page.Params.comments false) -}}
+    {{- $endpoint := strings.TrimSuffix "/" .endpoint -}}
+    {{- $thread := $page -}}
+    {{- if .shareTranslations -}}
+      {{- $thread = index $page.AllTranslations 0 -}}
+    {{- end -}}
+    {{- $id := $thread.Params.commentsId | default (printf "%s/" (strings.TrimSuffix "/" $thread.Path)) -}}
+    {{- if not .shareTranslations -}}
+      {{- $id = $page.Params.commentsId | default $page.RelPermalink -}}
+    {{- end -}}
+    <section class="post-comments" data-pagefind-ignore aria-label="{{ i18n "comments_title" }}">
+      <div id="isso-thread" data-isso-id="{{ $id }}" data-title="{{ $thread.Title }}"
+        data-comments-endpoint="{{ $endpoint }}" data-comments-language="{{ $page.Language.Lang }}"
+        data-comments-error="{{ i18n "comments_unavailable" }}">
+        <p class="post-comments__status" role="status">{{ i18n "comments_loading" }}</p>
+      </div>
+      <noscript><p>{{ i18n "comments_javascript" }}</p></noscript>
+      {{- with resources.Get "js/comments.js" -}}
+        {{- $js := . | js.Build (dict "minify" true) | fingerprint -}}
+        <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+      {{- end -}}
+    </section>
+  {{- end -}}
+{{- end -}}

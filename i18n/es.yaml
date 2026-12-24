@@ -79,3 +79,9 @@ featured_topics: Temas destacados
 browse_topics: Explora por tema
 other_topics: Otros temas
 latest_tag_post: Última entrada
+
+# Comments
+comments_title: "Comentarios"
+comments_loading: "Cargando comentarios…"
+comments_unavailable: "Los comentarios no están disponibles temporalmente. Recarga la página para volver a intentarlo."
+comments_javascript: "Activa JavaScript para ver o enviar comentarios."

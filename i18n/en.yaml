@@ -80,3 +80,9 @@ featured_topics: Featured topics
 browse_topics: Browse by topic
 other_topics: Other topics
 latest_tag_post: Latest
+
+# Comments
+comments_title: "Comments"
+comments_loading: "Loading comments…"
+comments_unavailable: "Comments are temporarily unavailable. Reload the page to try again."
+comments_javascript: "Enable JavaScript to view or submit comments."

@@ -95,6 +95,22 @@ theme = "hugo-leyline"
 
 The footer can also show up to four link columns. Add repeated `[[params.footer.columns]]` blocks with a `title` and nested `[[params.footer.columns.links]]` entries containing `name` and `url` to create them. The quote and attribution are optional.
 
+### Comments (Isso)
+
+Comments are opt-in. Configure a self-hosted Isso endpoint in the site's `hugo.toml`:
+
+```toml
+[params.comments]
+  enabled = true
+  endpoint = "https://comments.example.org"
+  sections = ["posts"]
+  shareTranslations = true
+```
+
+Only single pages in these sections render the widget. Omit the configuration or set `enabled = false` to disable it globally; set `comments = false` in a post's front matter to disable it individually. The client loads when the reader approaches the comment area, uses the page's language and the theme's CSS palette, and does not index comments with Pagefind. Configure the blog origin in Isso and keep Gravatar disabled at the server if you do not want third-party avatar requests.
+
+When `shareTranslations = true`, all translations use the first translated page's content path as a thread ID, independent of URL slugs. Set `commentsId = "/posts/stable-id/"` on that page to preserve existing threads when moving content or changing the translation set. When sharing is disabled (the default), each language uses its own relative permalink unless overridden with `commentsId`. Choose thread IDs before launch and keep them stable. The server operator is responsible for moderation and the site's privacy information.
+
 ### Menus
 
 Leyline uses Hugo's standard menu system. The main menu lives in the sticky header; the footer menu renders as a row next to the copyright line.
