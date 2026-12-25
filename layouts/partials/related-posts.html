@@ -1,0 +1,34 @@
+{{- $page := . -}}
+{{- if eq $page.Section "posts" -}}
+  {{- $tags := slice -}}
+  {{- range $page.GetTerms "tags" -}}
+    {{- $tags = $tags | append .RelPermalink -}}
+  {{- end -}}
+  {{- if $tags -}}
+    {{- $matches := slice -}}
+    {{- range where $page.Site.RegularPages "Section" "posts" -}}
+      {{- if and (ne .RelPermalink $page.RelPermalink) (eq .Language.Lang $page.Language.Lang) -}}
+        {{- $candidateTags := slice -}}
+        {{- range .GetTerms "tags" -}}
+          {{- $candidateTags = $candidateTags | append .RelPermalink -}}
+        {{- end -}}
+        {{- $shared := len (intersect $tags $candidateTags) -}}
+        {{- if gt $shared 0 -}}
+          {{- /* Sort by shared tags first, then publication date (newest first). */ -}}
+          {{- $rank := printf "%08d-%s" $shared (.Date.UTC.Format "20060102150405") -}}
+          {{- $matches = $matches | append (dict "page" . "rank" $rank) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with first 3 (sort $matches "rank" "desc") }}
+      <nav class="post-related" aria-labelledby="post-related-title" data-pagefind-ignore>
+        <h2 class="post-footer__title" id="post-related-title">{{ i18n "related_posts" }}</h2>
+        <ul class="post-related__list">
+          {{- range . }}
+            <li><a href="{{ .page.RelPermalink }}" data-related-post>{{ .page.Title }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

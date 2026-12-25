@@ -36,6 +36,8 @@ copy_link_error: "No s'ha pogut copiar l'enllaç"
 tags: "Etiquetes"
 all_tags: "Totes les etiquetes"
 
+related_posts: "Articles relacionats"
+
 # Post disclaimers
 post_disclaimers: "Avisos de l'entrada"
 credit_conjunction: "i"

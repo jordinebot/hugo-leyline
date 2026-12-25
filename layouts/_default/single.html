@@ -45,6 +45,8 @@
               </ul>
             {{ end }}
 
+            {{ partial "related-posts.html" . }}
+
             {{ if $hasDisclaimers }}
               <aside class="post-disclaimers" aria-label="{{ i18n "post_disclaimers" }}">
                 {{ $disclaimers := slice }}

@@ -37,6 +37,8 @@ copy_link_error: "Could not copy link"
 tags: "Tags"
 all_tags: "All tags"
 
+related_posts: "Related articles"
+
 # Post disclaimers
 post_disclaimers: "Post disclaimers"
 credit_conjunction: "and"

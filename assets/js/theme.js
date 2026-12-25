@@ -122,3 +122,15 @@ document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
   document.querySelectorAll('[data-lang-switcher][open]').forEach((d) => d.removeAttribute('open'));
 });
+
+/* ---------- Related article analytics ---------- */
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('[data-related-post]');
+  if (!link || typeof window.gtag !== 'function') return;
+  window.gtag('event', 'related_article_click', {
+    link_url: link.href,
+    link_text: link.textContent.trim(),
+    transport_type: 'beacon',
+  });
+});
