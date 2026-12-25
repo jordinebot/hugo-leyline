@@ -36,6 +36,8 @@ copy_link_error: "No se pudo copiar el enlace"
 tags: "Etiquetas"
 all_tags: "Todas las etiquetas"
 
+related_posts: "Artículos relacionados"
+
 # Post disclaimers
 post_disclaimers: "Avisos de la entrada"
 credit_conjunction: "y"
