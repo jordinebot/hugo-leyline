@@ -4,80 +4,117 @@ mainboard:
   creatures:
     - qty: 1
       name: Elas il-Kor, Sadistic Pilgrim
+      set: DMU
     - qty: 3
       name: Inti, Seneschal of the Sun
+      set: LCI
     - qty: 3
       name: Kellan, Daring Traveler
+      set: LCI
     - qty: 4
       name: Rona, Herald of Invasion
+      set: MOM
     - qty: 3
       name: Honest Rutstein
+      set: OTJ
     - qty: 4
       name: Slogurk, the Overslime
+      set: MID
     - qty: 2
       name: Titania, Voice of Gaea
+      set: BRO
     - qty: 2
       name: Ertai Resurrected
+      set: DMU
     - qty: 1
       name: Vorinclex
+      set: MOM
   instants:
     - qty: 1
       name: Cut Down
+      set: DMU
     - qty: 2
       name: Go for the Throat
+      set: MBS
   sorceries:
     - qty: 1
       name: Duress
+      set: USG
   artifacts:
     - qty: 4
       name: Relic of Legends
+      set: DMU
   lands:
     - qty: 1
       name: Blooming Marsh
+      set: KLD
     - qty: 2
       name: Boseiju, Who Endures
+      set: NEO
     - qty: 3
       name: Cavern of Souls
+      set: AVR
     - qty: 1
       name: Concealed Courtyard
+      set: KLD
     - qty: 2
       name: Darkslick Shores
+      set: SOM
     - qty: 1
       name: Eiganjo, Seat of the Empire
+      set: NEO
     - qty: 1
       name: Forest
+      set: LEA
     - qty: 2
       name: Jetmir's Garden
+      set: SNC
     - qty: 4
       name: Otawara, Soaring City
+      set: NEO
     - qty: 4
       name: Plaza of Heroes
+      set: DMU
     - qty: 2
       name: Raffine's Tower
+      set: SNC
     - qty: 4
       name: Takenuma, Abandoned Mire
+      set: NEO
     - qty: 2
       name: Ziatora's Proving Ground
+      set: SNC
 sideboard:
   - qty: 1
     name: Eiganjo, Seat of the Empire
+    set: NEO
   - qty: 2
     name: Cut Down
+    set: DMU
   - qty: 1
     name: Dreams of Steel and Oil
+    set: BRO
   - qty: 2
     name: Duress
+    set: USG
   - qty: 1
     name: Turn the Earth
+    set: MID
   - qty: 1
     name: Jirina, Dauntless General
+    set: MAT
   - qty: 3
     name: Pest Control
+    set: BIG
   - qty: 1
     name: Loran of the Third Path
+    set: BRO
   - qty: 1
     name: Ertai Resurrected
+    set: DMU
   - qty: 1
     name: Hostile Investigator
+    set: BIG
   - qty: 1
     name: Kura, the Boundless Sky
+    set: NEO

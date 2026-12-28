@@ -5,67 +5,97 @@ mainboard:
   creatures:
     - qty: 2
       name: Elvish Mystic
+      set: M14
     - qty: 4
       name: Sylvan Caryatid
+      set: THS
     - qty: 4
       name: Courser of Kruphix
+      set: BNG
     - qty: 4
       name: Siege Rhino
+      set: KTK
   planeswalkers:
     - qty: 2
       name: Sorin, Solemn Visitor
+      set: KTK
     - qty: 2
       name: Ajani, Mentor of Heroes
+      set: JOU
     - qty: 3
       name: Elspeth, Sun's Champion
+      set: THS
   instants:
     - qty: 4
       name: Abzan Charm
+      set: KTK
     - qty: 3
       name: Hero's Downfall
+      set: THS
     - qty: 2
       name: Utter End
+      set: KTK
   sorceries:
     - qty: 4
       name: Thoughtseize
+      set: LRW
   lands:
     - qty: 3
       name: Forest
+      set: LEA
     - qty: 2
       name: Plains
+      set: LEA
     - qty: 4
       name: Windswept Heath
+      set: ONS
     - qty: 4
       name: Temple of Malady
+      set: JOU
     - qty: 4
       name: Sandsteppe Citadel
+      set: KTK
     - qty: 2
       name: Llanowar Wastes
+      set: APC
     - qty: 2
       name: Caves of Koilos
+      set: APC
     - qty: 1
       name: Mana Confluence
+      set: JOU
     - qty: 1
       name: Urborg, Tomb of Yawgmoth
+      set: PLC
     - qty: 1
       name: Temple of Silence
+      set: THS
   other:
     - qty: 2
       name: Wingmate Roc
+      set: KTK
 sideboard:
   - qty: 1
     name: Duneblast
+    set: KTK
   - qty: 3
     name: Drown in Sorrow
+    set: BNG
   - qty: 3
     name: Bile Blight
+    set: BNG
   - qty: 1
     name: Unravel the Aether
+    set: BNG
   - qty: 1
     name: Liliana Vess
+    set: LRW
   - qty: 2
     name: Nissa, Worldwaker
+    set: M15
   - qty: 2
     name: Murderous Cut
+    set: KTK
   - qty: 2
     name: Glare of Heresy
+    set: THS
