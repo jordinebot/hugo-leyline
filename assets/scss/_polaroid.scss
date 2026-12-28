@@ -1,0 +1,28 @@
+.polaroid {
+  width: fit-content;
+  max-width: unquote("min(86%, 28rem)");
+
+  margin: 1.8em auto;
+  transform: rotate(-2.5deg);
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .14), 0 6px 16px rgba(0, 0, 0, .12);
+
+  img {
+    height: auto;
+    border-radius: 0;
+  }
+
+  img:last-child {
+    margin-bottom: 2.5rem;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+    color: #292724;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

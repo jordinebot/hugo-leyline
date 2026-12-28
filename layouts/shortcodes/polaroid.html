@@ -1,0 +1,14 @@
+{{- $src := .Get "src" -}}
+{{- if not $src -}}
+  {{- errorf "polaroid requires a src parameter at %s" .Position -}}
+{{- else -}}
+  {{- with .Page.Resources.Get $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+  <figure class="polaroid">
+    <img src="{{ $src }}" alt="{{ .Get "alt" | default "" }}" loading="lazy" decoding="async">
+    {{- with .Get "caption" }}
+    <figcaption>{{ . }}</figcaption>
+    {{- end }}
+  </figure>
+{{- end -}}

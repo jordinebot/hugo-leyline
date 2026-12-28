@@ -213,6 +213,16 @@ Two ways to give a post a cover:
 
 Bundle resources take priority — if a `cover.*` exists, `image` is ignored.
 
+## Polaroid
+
+Use `polaroid` on its own line to center a photo in a white frame with a wider bottom edge. The photo keeps its original proportions.
+
+```markdown
+{{< polaroid src="photo.jpg" alt="Players around a table" caption="Friday Night Magic" >}}
+```
+
+`src` is required. Use a page bundle resource, a site path such as `/img/photo.jpg`, or an external URL. Omit `caption` to leave the bottom edge blank. Use `alt=""` for decorative images.
+
 ## Multilingual
 
 Leyline is ready to run as a multilingual site out of the box. To add a second language, expand the top-level config to use Hugo's `[languages]` block:

@@ -7,7 +7,7 @@ Purpose: machine-oriented reference for shortcodes implemented by the Leyline th
 - Use Hugo shortcode syntax with `{{</* name ... */>}}` in Markdown. The delimiters shown here are escaped examples; omit `/*` and `*/` in actual content.
 - Positional arguments are quoted strings. Named arguments use `key="value"`. Most parameters are strings and are converted by the template where needed.
 - The shortcodes listed below are definitions in the two source repositories, not every shortcode available from Hugo or other site modules.
-- Leyline contributes `gallery`; `hugo-mtg-shortcodes` contributes 17 names: `card`, `cardname`, `coins`, `combo`, `deck`, `draft`, `draft-token`, `gems`, `guild`, `mana`, `mastery`, `match`, `sealed-token`, `season`, `set`, `set-name`, `tier`.
+- Leyline contributes `gallery` and `polaroid`; `hugo-mtg-shortcodes` contributes 17 names: `card`, `cardname`, `coins`, `combo`, `deck`, `draft`, `draft-token`, `gems`, `guild`, `mana`, `mastery`, `match`, `sealed-token`, `season`, `set`, `set-name`, `tier`.
 
 ## Leyline
 
@@ -29,6 +29,12 @@ Parameters:
 Rules: provide either `match` or `images`; `match` wins if both are supplied. Captions are positional against resolved items. Resource images get a 600px-wide WebP thumbnail (quality 82); full image is capped at 1600px (quality 85). Direct URLs are not transformed and have no inferred alt text. Gallery renders only if at least one item exists. Repeated instances receive page-unique IDs; lightbox JS is emitted once per page.
 
 Example: `{{</* gallery match="gallery/*" captions="Front|Back" cols="2" */>}}`
+
+### `polaroid`
+
+`{{</* polaroid src="photo.jpg" alt="Players around a table" caption="Friday Night Magic" */>}}`
+
+Renders a centered photo in a white frame. Required `src` resolves as a page resource first, then as a direct URL. Optional `alt` defaults to empty. Optional `caption` is plain text in the wider bottom edge.
 
 ## MTG Shortcodes
 
