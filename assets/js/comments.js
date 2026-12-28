@@ -20,21 +20,23 @@ if (thread) {
     script.setAttribute("data-isso-reply-notifications-default-enabled", "false");
     script.src = endpoint + "/js/embed.min.js";
     script.async = true;
-    // Isso inserts the main form asynchronously after fetching its config.
+    // Isso creates the main form and comment list after fetching its config.
     const note = thread.parentElement.querySelector(".post-comments__note");
-    if (note) {
-      const observer = new MutationObserver(() => {
-        const form = thread.querySelector(":scope > .isso-postbox");
-        if (!form) return;
-        observer.disconnect();
+    const observer = new MutationObserver(() => {
+      const form = thread.querySelector(":scope > .isso-postbox");
+      const comments = thread.querySelector(":scope > #isso-root");
+      if (!form || !comments) return;
+      observer.disconnect();
+      form.before(comments);
+      if (note) {
         form.append(note);
         note.hidden = false;
-      });
-      observer.observe(thread, { childList: true });
-      script.addEventListener("error", () => observer.disconnect());
-    }
+      }
+    });
+    observer.observe(thread, { childList: true });
     script.addEventListener("load", () => status?.remove());
     script.addEventListener("error", () => {
+      observer.disconnect();
       if (status) status.textContent = thread.dataset.commentsError;
     });
     document.head.appendChild(script);
